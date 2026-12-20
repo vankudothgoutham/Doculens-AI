@@ -15,7 +15,7 @@ UNITS = {"m":("length",Decimal("1")),"cm":("length",Decimal(".01")),
          "kg":("mass",Decimal("1")),"L":("volume",Decimal("1")),
          "mL":("volume",Decimal(".001"))}
 
-def calculate(spec: Calculation, evidence_pages: set[int]) -> str | None:
+def calculation_result(spec: Calculation, evidence_pages: set[int]) -> tuple[str, str] | None:
     if not spec.source_pages or not set(spec.source_pages).issubset(evidence_pages):
         return None
     try:
@@ -34,6 +34,12 @@ def calculate(spec: Calculation, evidence_pages: set[int]) -> str | None:
         else: return None
         unit="%" if op=="percent_change" else spec.target_unit if op=="convert" else "" if op=="ratio" else spec.unit
         values=", ".join(str(x) for x in v)
-        return f"{op}({values}) = {result.normalize():f} {unit or ''} (pages {', '.join(map(str,spec.source_pages))})".strip()
+        value = f"{result.normalize():f} {unit or ''}".strip()
+        step = f"{op}({values}) = {value} (pages {', '.join(map(str,spec.source_pages))})"
+        return value, step
     except (DecimalException,KeyError,ValueError):
         return None
+
+def calculate(spec: Calculation, evidence_pages: set[int]) -> str | None:
+    result = calculation_result(spec, evidence_pages)
+    return result[1] if result else None

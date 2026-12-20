@@ -111,3 +111,11 @@ Gemini requests use a bounded retry for transient errors and timeouts. Quota and
 The original 22/25 baseline remains in evaluation/live_evaluation.csv. The revised regression set and independent fixtures are pending in evaluation/regression.csv and evaluation/extended_cases.csv. The new pipeline has not been live evaluated. See FINAL_AUDIT.md for the measured baseline, local tests, limitations and provisional weighted assessment.
 
 Run local checks with python -m pytest -q and npm --prefix frontend/web run build. The test suite uses mocked model responses and makes no Gemini requests.
+
+## Review the assignment criteria
+
+See [evaluation/criteria_report.md](evaluation/criteria_report.md) for the seven weighted criteria and the recorded baseline. Run `python -m evaluation.build_report --init-review` to refresh the report and create `evaluation/manual_review.csv` if it does not exist. Review each answer and its cited PDF pages, then enter `Pass` or `Fail` in the separate Answer review and Evidence review columns. Run `python -m evaluation.build_report` again to include those judgments. The command makes no model requests.
+
+The baseline is one synthetic PDF. The updated pipeline and extended fixtures still need an approved live evaluation. Local tests cannot establish visual answer accuracy. Request latency is recorded in milliseconds. Optional `GEMINI_INPUT_USD_PER_MILLION` and `GEMINI_OUTPUT_USD_PER_MILLION` settings enable estimated costs using the rates you supply. Missing rates leave cost unknown. Estimates can differ from billed usage.
+
+For a new live evaluation, first obtain approval for the number of potentially billable requests. The `evaluation.run_pending` command accepts `--set regression` for 25 cases or `--set extended` for 14 cases and requires `--authorize-max-requests` with a sufficient budget. It writes a new CSV under `evaluation/runs` and never changes the saved baseline. Review answers and evidence against the PDFs before marking passes. Each generation uses one attempt. The command does not change billing settings.

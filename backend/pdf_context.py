@@ -10,12 +10,20 @@ from google.genai import types
 MIN_TEXT = 30
 MAX_SUPPLEMENTS = 8
 
+def needs_supplement(page):
+    if len(page.get_text().strip()) < MIN_TEXT:
+        return True
+    # A scanned page can still have a selectable header or page number.
+    area = page.rect.get_area()
+    return bool(area and any((pymupdf.Rect(image["bbox"]) & page.rect).get_area() / area >= .55
+                             for image in page.get_image_info()))
+
 @lru_cache(maxsize=8)
 def page_supplements(path: str, modified_ns: int):
     supplements = []
     with pymupdf.open(path) as pdf:
         for index, page in enumerate(pdf):
-            if len(page.get_text().strip()) >= MIN_TEXT:
+            if not needs_supplement(page):
                 continue
             if len(supplements) >= MAX_SUPPLEMENTS:
                 break

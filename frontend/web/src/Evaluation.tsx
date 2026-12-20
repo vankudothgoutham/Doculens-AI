@@ -24,6 +24,8 @@ export default function Evaluation({rows,summary}:{rows:Row[];summary:any}){
       <article><span className="muted">Regression</span><h2>{summary.regression.reviewed}/{summary.regression.total} reviewed</h2></article>
       <article><span className="muted">Independent</span><h2>{summary.independent.reviewed}/{summary.independent.total} reviewed</h2></article>
       <article><span className="muted">Exact page match</span><h2>{summary.baseline.exact_page_accuracy==null?'Not measured':(100*summary.baseline.exact_page_accuracy).toFixed(1)+'%'}</h2></article>
+      <article><span className="muted">Successful latency p95</span><h2>{summary.baseline.successful_latency?.p95_ms==null?'Not measured':(summary.baseline.successful_latency.p95_ms/1000).toFixed(2)+' s'}</h2></article>
+      <article><span className="muted">Independent evidence review</span><h2>{summary.baseline.evidence_review?.reviewed?`${summary.baseline.evidence_review.passed}/${summary.baseline.evidence_review.reviewed}`:'Not reviewed'}</h2></article>
     </div></>}
     <h2>Category results</h2>
     {categories.map(c=>{const group=reviewed.filter(r=>r.Category===c),n=group.filter(r=>r['Pass/Fail']==='Pass').length;return <div className="category" key={c}><span>{c}</span><div className="track"><div style={{width:(100*n/group.length)+'%'}}/></div><span>{n}/{group.length}</span></div>})}

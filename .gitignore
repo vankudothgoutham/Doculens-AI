@@ -11,3 +11,4 @@ node_modules/
 dist/
 *.log
 .streamlit/secrets.toml
+evaluation/runs/
