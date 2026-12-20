@@ -319,6 +319,8 @@ def evaluation_summary():
             row[field]=review.get(field, "")
     regression=read("regression.csv")
     independent=read("extended_cases.csv")
-    return {"baseline":summarize(baseline),
+    local_path=ROOT/"evaluation"/"local_checks.json"
+    local=json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else None
+    return {"baseline":summarize(baseline), "local_checks":local,
         "regression":{"total":len(regression),"reviewed":sum(r.get("Pass/Fail") in ("Pass","Fail") for r in regression)},
         "independent":{"total":len(independent),"reviewed":sum(r.get("Pass/Fail") in ("Pass","Fail") for r in independent)}}

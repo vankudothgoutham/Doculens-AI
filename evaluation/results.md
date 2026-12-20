@@ -4,8 +4,9 @@ Model: gemini-3.5-flash-lite. Dataset: orion_review.pdf. All 25 questions were a
 
 - Responses received: 23/25
 - Reviewed end-to-end passes: 22/25 (88.0%)
-- Answer correctness among responses: 22/23 (95.7%), including correct abstentions
-- Exact expected page-set matches among responses: 20/23 (87.0%)
+- Reviewed end-to-end passes among responses: 22/23 (95.7%), including correct abstentions
+- Exact expected page-set matches among responses: 20/23 (87.0%), including two empty page sets for abstentions
+- Exact page-set matches on questions requiring sources: 18/21 (85.7%)
 - Average successful response latency: 6.32 seconds
 - Estimated cost: unavailable; no token rates were configured. Actual billing was not measured.
 

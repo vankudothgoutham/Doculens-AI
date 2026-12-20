@@ -19,6 +19,9 @@ export default function Evaluation({rows,summary}:{rows:Row[];summary:any}){
   return <section><p className="muted">Original live evaluation · synthetic Orion PDF</p>
     <div className="cards">{[['Reviewed',reviewed.length],['Passed',passed],['Failed',failed],['Not evaluated',rows.length-reviewed.length],['Pass rate',reviewed.length?(100*passed/reviewed.length).toFixed(1)+'%':'Not measured'],['Mean latency',times.length?(times.reduce((a,b)=>a+b,0)/times.length/1000).toFixed(2)+' s':'Not measured']].map(([label,value])=><article key={label}><span className="muted">{label}</span><h2>{value}</h2></article>)}</div>
     <p className="muted">Latency includes recorded failed requests where available. Improved regression and independent results have not yet been measured.</p>
+    {summary?.local_checks&&<><h2>Local verification</h2><p className="muted">Mocked AI tests and build checks. These do not measure live model accuracy.</p><div className="cards">
+      {summary.local_checks.checks.map((c:any)=><article key={c.name}><span className="muted">{c.name}</span><h2>{c.status}</h2><p>{c.summary}</p></article>)}
+    </div></>}
     {summary&&<><h2>Evaluation sets</h2><div className="cards">
       <article><span className="muted">Baseline</span><h2>{summary.baseline.passed}/{summary.baseline.total}</h2></article>
       <article><span className="muted">Regression</span><h2>{summary.regression.reviewed}/{summary.regression.total} reviewed</h2></article>
