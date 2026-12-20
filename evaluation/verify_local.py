@@ -42,7 +42,7 @@ def main():
     for item in checks:
         lines.append(f"| {item['name']} | {item['status']} | {item['duration_ms']} ms | {item['summary']} |")
     lines += ["", "Python tests use mocked model responses. Build time is local execution time and does not measure Gemini latency.",
-              "See live_evaluation.csv and criteria_report.md for historical live results."]
+              "See reviewed/live_report.md for the latest reviewed live run and results.md for the historical baseline."]
     (DIRECTORY / "local_checks.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("Wrote evaluation/local_checks.md and local_checks.json")
     return int(any(item["status"] != "Passed" for item in checks))

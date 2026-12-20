@@ -1,5 +1,9 @@
 # Final technical audit
 
+This audit records the earlier baseline. The December live evaluation is in
+[evaluation/reviewed/live_report.md](evaluation/reviewed/live_report.md), and current local checks are in
+[evaluation/local_checks.md](evaluation/local_checks.md). The subsequent yes/no formatting fix has local test coverage.
+
 ## Scope and baseline
 
 The original live run remains in evaluation/live_evaluation.csv and evaluation/results.md. It passed 22 of 25 attempted questions (88%). Questions 18 and 21 received HTTP 503. Question 22 abstained despite the image on page 8 containing the reserve value. The original raw model response was not retained, so the exact reason for abstention cannot be established.

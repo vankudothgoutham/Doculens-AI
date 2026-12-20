@@ -22,6 +22,11 @@ export default function Evaluation({rows,summary}:{rows:Row[];summary:any}){
     {summary?.local_checks&&<><h2>Local verification</h2><p className="muted">Mocked AI tests and build checks. These do not measure live model accuracy.</p><div className="cards">
       {summary.local_checks.checks.map((c:any)=><article key={c.name}><span className="muted">{c.name}</span><h2>{c.status}</h2><p>{c.summary}</p></article>)}
     </div></>}
+    {summary?.reviewed_live&&<><h2>Reviewed live Gemini runs</h2><p className="muted">December evaluation · synthetic PDFs · reviewed end to end results</p><div className="cards">
+      {Object.entries(summary.reviewed_live.sets).map(([name,s]:[string,any])=><article key={name}><span className="muted">{name}</span><h2>{s.passed}/{s.total}</h2></article>)}
+      <article><span className="muted">Successful latency p95</span><h2>{(summary.reviewed_live.combined.successful_latency.p95_ms/1000).toFixed(2)} s</h2></article>
+      <article><span className="muted">Illustrative paid subtotal</span><h2>${summary.reviewed_live.illustrative_paid_subtotal_usd.toFixed(4)}</h2></article>
+    </div></>}
     {summary&&<><h2>Evaluation sets</h2><div className="cards">
       <article><span className="muted">Baseline</span><h2>{summary.baseline.passed}/{summary.baseline.total}</h2></article>
       <article><span className="muted">Regression</span><h2>{summary.regression.reviewed}/{summary.regression.total} reviewed</h2></article>

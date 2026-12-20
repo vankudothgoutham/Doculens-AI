@@ -1,6 +1,6 @@
 # Criteria verification report
 
-This report uses the saved Orion baseline. The current pipeline has not been evaluated live.
+This report uses the historical Orion baseline. See reviewed/live_report.md for the December live runs. The later yes/no formatting fix has local test coverage only.
 
 ## Answer accuracy · 30%
 

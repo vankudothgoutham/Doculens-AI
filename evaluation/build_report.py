@@ -41,7 +41,8 @@ def main():
     latency = stats["successful_latency"]
     usage = token_subtotal(read_csv(DIRECTORY / "usage_snapshot.csv"), .30, 2.50)
     lines = ["# Criteria verification report", "",
-             "This report uses the saved Orion baseline. The current pipeline has not been evaluated live.", "",
+             "This report uses the historical Orion baseline. See reviewed/live_report.md for the December live runs. "
+             "The later yes/no formatting fix has local test coverage only.", "",
              "## Answer accuracy · 30%", "",
              f"Reviewed end to end passes: {stats['passed']}/{stats['reviewed']} ({percent(stats['end_to_end_rate'])}).",
              f"Responses received: {stats['answered']}/{stats['total']}. Separate answer review: "

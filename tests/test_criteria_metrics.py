@@ -59,3 +59,20 @@ def test_calculation_result_controls_answer_and_records_tokens(monkeypatch):
     assert result["answer"] == "140 %"
     assert result["thought_tokens"] == 5
     assert client.get("/metrics").json()["ask_latency"]["count"] == 1
+
+
+def test_yes_no_calculation_preserves_answer(monkeypatch):
+    import json
+    response = {"answer": "Yes, demand fell.", "evidence_status": "Sufficient",
+                "evidence": [{"page": 1, "evidence_type": "text", "quote": "Demand fell from 26 to 23.", "location": "Line 1"}],
+                "calculation": {"operation": "percent_change", "values": [26, 23], "unit": "", "source_pages": [1]}}
+    monkeypatch.setenv("GEMINI_API_KEY", "mock")
+    monkeypatch.setattr(backend, "generate", lambda *args: SimpleNamespace(text=json.dumps(response), usage_metadata=None))
+    with pymupdf.open() as pdf:
+        pdf.new_page().insert_text((30, 50), "Demand fell from 26 to 23.")
+        data = pdf.tobytes()
+    client = TestClient(backend.app)
+    key = client.post("/ingest", files={"file": ("sample.pdf", data)}).json()["id"]
+    result = client.post("/ask", json={"document_id": key, "question": "Did demand fall?"}).json()
+    assert result["answer"] == "Yes, demand fell."
+    assert "-11.54 %" in result["calculation_steps"][0]

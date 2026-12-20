@@ -1,4 +1,4 @@
-import json, logging, os, sqlite3, time, uuid
+import json, logging, os, re, sqlite3, time, uuid
 from pathlib import Path
 from typing import Literal
 from contextlib import contextmanager
@@ -239,7 +239,9 @@ def ask(req:Question):
             calculation=calculation_result(answer.calculation,{e.page for e in answer.evidence})
             if calculation:
                 value, step=calculation
-                answer.answer=value
+                # Preserve the yes/no response when the question asks for a direction or comparison.
+                if not re.match(r"^\s*(did|does|do|is|are|was|were|has|have|can|could|will|would)\b", req.question, re.I):
+                    answer.answer=value
                 answer.calculation_steps=[step]
             else:
                 answer.answer="Insufficient evidence to answer reliably."
@@ -321,6 +323,8 @@ def evaluation_summary():
     independent=read("extended_cases.csv")
     local_path=ROOT/"evaluation"/"local_checks.json"
     local=json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else None
-    return {"baseline":summarize(baseline), "local_checks":local,
+    live_path=ROOT/"evaluation"/"reviewed"/"summary.json"
+    live=json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else None
+    return {"baseline":summarize(baseline), "local_checks":local, "reviewed_live":live,
         "regression":{"total":len(regression),"reviewed":sum(r.get("Pass/Fail") in ("Pass","Fail") for r in regression)},
         "independent":{"total":len(independent),"reviewed":sum(r.get("Pass/Fail") in ("Pass","Fail") for r in independent)}}

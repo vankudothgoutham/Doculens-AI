@@ -1,0 +1,269 @@
+{
+  "sets": {
+    "Regression": {
+      "total": 25,
+      "reviewed": 25,
+      "passed": 23,
+      "answered": 24,
+      "end_to_end_rate": 0.92,
+      "exact_page_matches": 20,
+      "page_cases": 22,
+      "exact_page_accuracy": 0.9090909090909091,
+      "answer_review": {
+        "reviewed": 25,
+        "passed": 23,
+        "accuracy": 0.92
+      },
+      "evidence_review": {
+        "reviewed": 24,
+        "passed": 24,
+        "accuracy": 1.0
+      },
+      "latency": {
+        "count": 24,
+        "mean_ms": 6053.1,
+        "median_ms": 5682.0,
+        "p95_ms": 9624.0
+      },
+      "successful_latency": {
+        "count": 24,
+        "mean_ms": 6053.1,
+        "median_ms": 5682.0,
+        "p95_ms": 9624.0
+      },
+      "categories": {
+        "ambiguous": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "chart": {
+          "total": 3,
+          "passed": 3,
+          "reviewed": 3
+        },
+        "diagram": {
+          "total": 3,
+          "passed": 3,
+          "reviewed": 3
+        },
+        "insufficient": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "layout": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "line": {
+          "total": 3,
+          "passed": 2,
+          "reviewed": 3
+        },
+        "multi-page": {
+          "total": 2,
+          "passed": 2,
+          "reviewed": 2
+        },
+        "numerical": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "pie": {
+          "total": 2,
+          "passed": 2,
+          "reviewed": 2
+        },
+        "scan": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "table": {
+          "total": 4,
+          "passed": 4,
+          "reviewed": 4
+        },
+        "text": {
+          "total": 3,
+          "passed": 2,
+          "reviewed": 3
+        }
+      }
+    },
+    "Independent": {
+      "total": 14,
+      "reviewed": 14,
+      "passed": 13,
+      "answered": 13,
+      "end_to_end_rate": 0.9285714285714286,
+      "exact_page_matches": 12,
+      "page_cases": 12,
+      "exact_page_accuracy": 1.0,
+      "answer_review": {
+        "reviewed": 14,
+        "passed": 13,
+        "accuracy": 0.9285714285714286
+      },
+      "evidence_review": {
+        "reviewed": 13,
+        "passed": 13,
+        "accuracy": 1.0
+      },
+      "latency": {
+        "count": 13,
+        "mean_ms": 7635.1,
+        "median_ms": 8884.0,
+        "p95_ms": 12958.0
+      },
+      "successful_latency": {
+        "count": 13,
+        "mean_ms": 7635.1,
+        "median_ms": 8884.0,
+        "p95_ms": 12958.0
+      },
+      "categories": {
+        "chart": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "cross-page": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "diagram": {
+          "total": 3,
+          "passed": 3,
+          "reviewed": 3
+        },
+        "insufficient": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "numerical": {
+          "total": 3,
+          "passed": 2,
+          "reviewed": 3
+        },
+        "scan": {
+          "total": 1,
+          "passed": 1,
+          "reviewed": 1
+        },
+        "table": {
+          "total": 4,
+          "passed": 4,
+          "reviewed": 4
+        }
+      }
+    }
+  },
+  "combined": {
+    "total": 39,
+    "reviewed": 39,
+    "passed": 36,
+    "answered": 37,
+    "end_to_end_rate": 0.9230769230769231,
+    "exact_page_matches": 32,
+    "page_cases": 34,
+    "exact_page_accuracy": 0.9411764705882353,
+    "answer_review": {
+      "reviewed": 39,
+      "passed": 36,
+      "accuracy": 0.9230769230769231
+    },
+    "evidence_review": {
+      "reviewed": 37,
+      "passed": 37,
+      "accuracy": 1.0
+    },
+    "latency": {
+      "count": 37,
+      "mean_ms": 6608.9,
+      "median_ms": 6020.0,
+      "p95_ms": 12548.0
+    },
+    "successful_latency": {
+      "count": 37,
+      "mean_ms": 6608.9,
+      "median_ms": 6020.0,
+      "p95_ms": 12548.0
+    },
+    "categories": {
+      "ambiguous": {
+        "total": 1,
+        "passed": 1,
+        "reviewed": 1
+      },
+      "chart": {
+        "total": 4,
+        "passed": 4,
+        "reviewed": 4
+      },
+      "cross-page": {
+        "total": 1,
+        "passed": 1,
+        "reviewed": 1
+      },
+      "diagram": {
+        "total": 6,
+        "passed": 6,
+        "reviewed": 6
+      },
+      "insufficient": {
+        "total": 2,
+        "passed": 2,
+        "reviewed": 2
+      },
+      "layout": {
+        "total": 1,
+        "passed": 1,
+        "reviewed": 1
+      },
+      "line": {
+        "total": 3,
+        "passed": 2,
+        "reviewed": 3
+      },
+      "multi-page": {
+        "total": 2,
+        "passed": 2,
+        "reviewed": 2
+      },
+      "numerical": {
+        "total": 4,
+        "passed": 3,
+        "reviewed": 4
+      },
+      "pie": {
+        "total": 2,
+        "passed": 2,
+        "reviewed": 2
+      },
+      "scan": {
+        "total": 2,
+        "passed": 2,
+        "reviewed": 2
+      },
+      "table": {
+        "total": 8,
+        "passed": 8,
+        "reviewed": 8
+      },
+      "text": {
+        "total": 3,
+        "passed": 2,
+        "reviewed": 3
+      }
+    }
+  },
+  "input_tokens": 175427,
+  "candidate_output_tokens": 4628,
+  "illustrative_paid_subtotal_usd": 0.0641981
+}

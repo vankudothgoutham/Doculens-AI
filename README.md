@@ -116,7 +116,9 @@ Run local checks with python -m pytest -q and npm --prefix frontend/web run buil
 
 Run `python -m evaluation.verify_local` to record local Python tests and the React build in `evaluation/local_checks.md` and `evaluation/local_checks.json`. This command clears the Gemini key for its child processes. Live results remain in `evaluation/live_evaluation.csv` and the criteria report. The dashboard displays local checks separately. Running a live evaluation requires separate authorization as described below.
 
-The historical live report is `evaluation/results.md`. Its 20/23 exact page matches include two correct abstentions with empty page sets. The criteria report counts only questions requiring sources, giving 18/21. Independent evidence review remains pending.
+The historical live report is `evaluation/results.md`. Its 20/23 exact page matches include two correct abstentions with empty page sets. The criteria report counts only questions requiring sources, giving 18/21. Separate evidence review for that historical run remains pending.
+
+The December live runs and manual review are in `evaluation/reviewed/live_report.md`, `regression.csv` and `extended.csv`. These describe revision `89cf464`. The later yes/no formatting change has local test coverage and awaits a future authorized live run. Local verification is recorded in `evaluation/local_checks.md`.
 
 See [evaluation/criteria_report.md](evaluation/criteria_report.md) for the seven weighted criteria and the recorded baseline. Run `python -m evaluation.build_report --init-review` to refresh the report and create `evaluation/manual_review.csv` if it does not exist. Review each answer and its cited PDF pages, then enter `Pass` or `Fail` in the separate Answer review and Evidence review columns. Run `python -m evaluation.build_report` again to include those judgments. The command makes no model requests.
 

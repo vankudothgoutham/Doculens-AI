@@ -34,8 +34,10 @@ def calculation_result(spec: Calculation, evidence_pages: set[int]) -> tuple[str
         else: return None
         unit="%" if op=="percent_change" else spec.target_unit if op=="convert" else "" if op=="ratio" else spec.unit
         values=", ".join(str(x) for x in v)
-        value = f"{result.normalize():f} {unit or ''}".strip()
-        step = f"{op}({values}) = {value} (pages {', '.join(map(str,spec.source_pages))})"
+        rounded = round(result, 2) if op == "percent_change" else result
+        value = f"{rounded.normalize():f} {unit or ''}".strip()
+        relation = "≈" if rounded != result else "="
+        step = f"{op}({values}) {relation} {value} (pages {', '.join(map(str,spec.source_pages))})"
         return value, step
     except (DecimalException,KeyError,ValueError):
         return None
