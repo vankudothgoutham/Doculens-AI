@@ -1,0 +1,26 @@
+Test ID,Document,Category,Question,Expected answer,Actual answer,Expected source pages,Actual source pages,Supporting evidence,Expected evidence status,Actual evidence status,Pass/Fail,Latency,Estimated cost,Failure reason
+1,orion_review.pdf,text,When did the pilot begin?,March,,1,,,Sufficient,,Pending,,,Live evaluation not run
+2,orion_review.pdf,text,Who owns the project?,Mira,,1,,,Sufficient,,Pending,,,Live evaluation not run
+3,orion_review.pdf,layout,When does phase two start?,July,,1,,,Sufficient,,Pending,,,Live evaluation not run
+4,orion_review.pdf,text,How many hubs exist?,3,,1,,,Sufficient,,Pending,,,Live evaluation not run
+5,orion_review.pdf,table,What was Q1 total?,10,,2,,,Sufficient,,Pending,,,Live evaluation not run
+6,orion_review.pdf,table,What was Q2 North revenue?,7,,2,,,Sufficient,,Pending,,,Live evaluation not run
+7,orion_review.pdf,table,What was Q3 South revenue?,9,,3,,,Sufficient,,Pending,,,Live evaluation not run
+8,orion_review.pdf,table,What was Q4 North revenue?,11,,3,,,Sufficient,,Pending,,,Live evaluation not run
+9,orion_review.pdf,multi-page,Which quarter had the highest revenue?,Q4,,"2,3",,,Sufficient,,Pending,,,Live evaluation not run
+10,orion_review.pdf,multi-page,What was the annual total?,67,,"2,3",,,Sufficient,,Pending,,,Live evaluation not run
+11,orion_review.pdf,chart,What does the Q4 bar show?,24,,4,,,Sufficient,,Pending,,,Live evaluation not run
+12,orion_review.pdf,chart,Which bar is smallest?,Q1,,4,,,Sufficient,,Pending,,,Live evaluation not run
+13,orion_review.pdf,chart,How much does Q4 exceed Q1?,14,,4,,,Sufficient,,Pending,,,Live evaluation not run
+14,orion_review.pdf,line,Which month has peak demand?,April,,5,,,Sufficient,,Pending,,,Live evaluation not run
+15,orion_review.pdf,line,What is March demand?,23,,5,,,Sufficient,,Pending,,,Live evaluation not run
+16,orion_review.pdf,line,Did demand fall from February to March?,Yes,,5,,,Sufficient,,Pending,,,Live evaluation not run
+17,orion_review.pdf,pie,Which budget category is largest?,Research,,6,,,Sufficient,,Pending,,,Live evaluation not run
+18,orion_review.pdf,pie,What share is support?,20%,,6,,,Sufficient,,Pending,,,Live evaluation not run
+19,orion_review.pdf,diagram,What receives readings from Sensor?,Gateway,,7,,,Sufficient,,Pending,,,Live evaluation not run
+20,orion_review.pdf,diagram,Who receives alerts?,Operator,,7,,,Sufficient,,Pending,,,Live evaluation not run
+21,orion_review.pdf,diagram,What comes after Gateway?,Analyzer,,7,,,Sufficient,,Pending,,,Live evaluation not run
+22,orion_review.pdf,scan,How large is the reserve?,37 units,,8,,,Sufficient,,Pending,,,Live evaluation not run
+23,orion_review.pdf,numerical,What is percentage growth from Q1 to Q4?,140%,,"2,3",,,Sufficient,,Pending,,,Live evaluation not run
+24,orion_review.pdf,ambiguous,What is the best result?,,,,,,Insufficient,,Pending,,,Live evaluation not run
+25,orion_review.pdf,insufficient,What is the CEO salary?,,,,,,Insufficient,,Pending,,,Live evaluation not run

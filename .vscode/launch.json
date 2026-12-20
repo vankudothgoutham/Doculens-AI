@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "DocuLens: Debug API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["backend.main:app", "--host", "127.0.0.1", "--port", "8001"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "DocuLens: Browser with API",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}/frontend/web/src",
+      "preLaunchTask": "DocuLens: Web"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "DocuLens: Debug full app",
+      "configurations": ["DocuLens: Debug API", "DocuLens: Browser with API"],
+      "stopAll": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Test ID,Document,Question,Expected answer,Expected source pages,Category,Actual answer,Actual source pages,Supporting evidence,Evidence status,Pass/Fail,Latency,Estimated cost,Failure reason
+1,harbor_tables.pdf,What unit is output measured in?,tonnes,1,table,,,,,Not Evaluated,,,Live evaluation not authorized
+2,harbor_tables.pdf,What is East output in June?,16 tonnes,1,table,,,,,Not Evaluated,,,Live evaluation not authorized
+3,harbor_tables.pdf,What is East output in August?,20 tonnes,1,table,,,,,Not Evaluated,,,Live evaluation not authorized
+4,harbor_tables.pdf,What is West output in May?,8 tonnes,2,table,,,,,Not Evaluated,,,Live evaluation not authorized
+5,harbor_tables.pdf,How much greater is East than West output in June?,6 tonnes,"1,2",numerical,,,,,Not Evaluated,,,Live evaluation not authorized
+6,harbor_tables.pdf,What is combined May output for East and West?,20 tonnes,"1,2",cross-page,,,,,Not Evaluated,,,Live evaluation not authorized
+7,station_images.pdf,What component follows Intake?,Filter,1,diagram,,,,,Not Evaluated,,,Live evaluation not authorized
+8,station_images.pdf,What component follows Filter?,Tank,1,diagram,,,,,Not Evaluated,,,Live evaluation not authorized
+9,station_images.pdf,Which station has the highest output?,C,2,chart,,,,,Not Evaluated,,,Live evaluation not authorized
+10,station_images.pdf,What follows Radiator in the cooling loop?,Return,3,diagram,,,,,Not Evaluated,,,Live evaluation not authorized
+11,station_images.pdf,How much does C exceed A?,16 kg,2,numerical,,,,,Not Evaluated,,,Live evaluation not authorized
+12,mixed_reservoir.pdf,What does the South reserve hold?,12 litres,3,scan,,,,,Not Evaluated,,,Live evaluation not authorized
+13,mixed_reservoir.pdf,How many litres do North and South tanks hold combined?,75 litres,"1,2",numerical,,,,,Not Evaluated,,,Live evaluation not authorized
+14,mixed_reservoir.pdf,What is the reservoir owner name?,,,insufficient,,,,,Not Evaluated,,,Live evaluation not authorized

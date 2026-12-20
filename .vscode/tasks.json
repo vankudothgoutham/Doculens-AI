@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DocuLens: API",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8001", "--reload"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "doculens-api",
+        "pattern": {"regexp": "^(.+):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3},
+        "background": {"activeOnStart": true, "beginsPattern": "Started reloader process", "endsPattern": "Uvicorn running on"}
+      },
+      "presentation": {"panel": "dedicated", "reveal": "always"}
+    },
+    {
+      "label": "DocuLens: Web",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["run", "dev", "--", "--port", "5173", "--strictPort"],
+      "options": {"cwd": "${workspaceFolder}/frontend/web"},
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "doculens-web",
+        "pattern": {"regexp": "^(.+)\\((\\d+),(\\d+)\\): (.+)$", "file": 1, "line": 2, "column": 3, "message": 4},
+        "background": {"activeOnStart": true, "beginsPattern": "vite", "endsPattern": "Local:.*127\\.0\\.0\\.1:5173"}
+      },
+      "presentation": {"panel": "dedicated", "reveal": "always"}
+    },
+    {
+      "label": "DocuLens: Start app",
+      "dependsOn": ["DocuLens: API", "DocuLens: Web"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "DocuLens: Install Python dependencies",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "pip", "install", "-r", "requirements.txt"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
+      "label": "DocuLens: Install web dependencies",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["ci"],
+      "options": {"cwd": "${workspaceFolder}/frontend/web"},
+      "problemMatcher": []
+    },
+    {
+      "label": "DocuLens: Python tests",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "pytest", "-q"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "DocuLens: Build web",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["run", "build"],
+      "options": {"cwd": "${workspaceFolder}/frontend/web"},
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

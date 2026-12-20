@@ -1,0 +1,33 @@
+import React,{useState} from 'react'
+type Row=Record<string,string>
+function download(rows:Row[]){
+  if(!rows.length)return
+  const fields=Object.keys(rows[0])
+  const quote=(v:string)=>'"'+String(v??'').replaceAll('"','""')+'"'
+  const csv=[fields.map(quote).join(','),...rows.map(r=>fields.map(k=>quote(r[k])).join(','))].join('\n')
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+  const a=document.createElement('a');a.href=url;a.download='evaluation.csv';a.click();URL.revokeObjectURL(url)
+}
+export default function Evaluation({rows,summary}:{rows:Row[];summary:any}){
+  const [filter,F]=useState('All'),[query,Q]=useState('')
+  const reviewed=rows.filter(r=>['Pass','Fail'].includes(r['Pass/Fail']))
+  const passed=reviewed.filter(r=>r['Pass/Fail']==='Pass').length
+  const failed=reviewed.length-passed
+  const times=rows.map(r=>Number(r.Latency)).filter(n=>n>0)
+  const categories=[...new Set(reviewed.map(r=>r.Category))]
+  const visible=rows.filter(r=>(filter==='All'||r['Pass/Fail']===filter)&&JSON.stringify(r).toLowerCase().includes(query.toLowerCase()))
+  return <section><p className="muted">Original live evaluation · synthetic Orion PDF</p>
+    <div className="cards">{[['Reviewed',reviewed.length],['Passed',passed],['Failed',failed],['Not evaluated',rows.length-reviewed.length],['Pass rate',reviewed.length?(100*passed/reviewed.length).toFixed(1)+'%':'Not measured'],['Mean latency',times.length?(times.reduce((a,b)=>a+b,0)/times.length/1000).toFixed(2)+' s':'Not measured']].map(([label,value])=><article key={label}><span className="muted">{label}</span><h2>{value}</h2></article>)}</div>
+    <p className="muted">Latency includes recorded failed requests where available. Improved regression and independent results have not yet been measured.</p>
+    {summary&&<><h2>Evaluation sets</h2><div className="cards">
+      <article><span className="muted">Baseline</span><h2>{summary.baseline.passed}/{summary.baseline.total}</h2></article>
+      <article><span className="muted">Regression</span><h2>{summary.regression.reviewed}/{summary.regression.total} reviewed</h2></article>
+      <article><span className="muted">Independent</span><h2>{summary.independent.reviewed}/{summary.independent.total} reviewed</h2></article>
+      <article><span className="muted">Exact page match</span><h2>{summary.baseline.exact_page_accuracy==null?'Not measured':(100*summary.baseline.exact_page_accuracy).toFixed(1)+'%'}</h2></article>
+    </div></>}
+    <h2>Category results</h2>
+    {categories.map(c=>{const group=reviewed.filter(r=>r.Category===c),n=group.filter(r=>r['Pass/Fail']==='Pass').length;return <div className="category" key={c}><span>{c}</span><div className="track"><div style={{width:(100*n/group.length)+'%'}}/></div><span>{n}/{group.length}</span></div>})}
+    <h2>Question review</h2><div className="toolbar"><input className="search" placeholder="Search questions" value={query} onChange={e=>Q(e.target.value)}/><select value={filter} onChange={e=>F(e.target.value)}>{['All','Pass','Fail','Pending'].map(v=><option key={v}>{v}</option>)}</select><button onClick={()=>download(visible)}>Export CSV</button></div>
+    <div className="tablewrap"><table><thead><tr><th>Question</th><th>Result</th><th>Pages</th></tr></thead><tbody>{visible.map(r=><tr key={r['Test ID']}><td><details><summary>{r.Question}</summary><p>Expected · {r['Expected answer']||'Abstain'}</p><p>Actual · {r['Actual answer']||'No response'}</p><p>Expected pages · {r['Expected source pages']||'None'}</p><p>Evidence · {r['Supporting evidence']||'None'}</p><p>{r['Failure reason']}</p></details></td><td>{r['Pass/Fail']}</td><td>{r['Actual source pages']||'—'}</td></tr>)}</tbody></table></div>
+  </section>
+}
